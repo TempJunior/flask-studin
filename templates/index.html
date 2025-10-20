@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Piroba</title>
+</head>
+<body>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Jogos</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Cadastrar Novo Item</h1>
+        <div style="justify-self: center; align-self: center; color: #4CAF50">
+            <h3>{{ titulo }}</h3>
+        </div>
+
+
+        <form method="POST" action="{{ url_for('index') }}">
+            <div class="form-group">
+                <label for="nome_jogo">Nome do Item:</label>
+                <input type="text" id="nome_jogo" name="nome_jogo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nota">Nota (1-10):</label>
+                <input type="number" id="nota" name="nota" min="1" max="10" required>
+            </div>
+
+            <button type="submit">Salvar Item</button>
+        </form>
+
+        <hr>
+
+        <h2>Itens Cadastrados</h2>
+
+        {% if valores %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Nota</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in valores %}
+                    <tr>
+                        <td>{{ item.nome }}</td>
+                        <td>{{ item.nota }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Nenhum item cadastrado ainda.</p>
+        {% endif %}
+
+    </div>
+</body>
+</html>
